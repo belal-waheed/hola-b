@@ -525,7 +525,7 @@
           <details class="faq-item">
             <summary>How do uploaded backgrounds open instantly without flickering?</summary>
             <p>
-              When you upload an image in Settings, the extension resizes it to fit 1920&times;1080 and compresses it to WebP (up to 1.5 MB) right in your browser. It stores a synchronous copy in <code>localStorage</code> read before first paint by <code>boot.js</code>, mirrored to <code>chrome.storage.local</code> for durability across open tabs.
+              When you upload an image in Settings, the extension resizes it to fit 1920&times;1080 and compresses it to WebP (up to 900 KB) right in your browser. It stores a synchronous copy in <code>localStorage</code> read before first paint by <code>boot.js</code>, mirrored to <code>chrome.storage.local</code> for durability across open tabs.
             </p>
           </details>
 
@@ -551,6 +551,44 @@
           </details>
         </div>
       </section>
+
+      <section class="section container" id="about">
+        <div class="maker-card">
+          <div class="maker-copy">
+            <h2>A small side project, built to stay fast.</h2>
+            <p>
+              I built Hola because I got tired of new tab pages full of news feeds, sign-in prompts, and background requests. It is free, open source, and kept small on purpose. If it makes your browser feel a little calmer, leaving a star on GitHub genuinely helps others find it.
+            </p>
+          </div>
+          <div class="maker-actions">
+            <a
+              class="btn btn-star btn-lg"
+              href="https://github.com/belal-waheed/hola-b"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path
+                  d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2-4.5-4.39 6.22-.9L12 3Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Star on GitHub
+            </a>
+            <a
+              class="btn btn-secondary btn-lg"
+              href="https://github.com/belal-waheed/hola-b/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Share feedback
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -571,7 +609,7 @@
           <a href="https://github.com/belal-waheed/hola-b/issues">Issues</a>
           <a href="https://github.com/belal-waheed/hola-b/releases">Releases</a>
         </div>
-        <p class="footer-note">Zero tracking. Strict Manifest V3 CSP. MIT License.</p>
+        <p class="footer-note">Built by Belal Waheed. MIT License. Zero tracking.</p>
       </div>
     </footer>
   </body>
