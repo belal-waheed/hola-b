@@ -4,7 +4,7 @@ const STORAGE_KEY = "newtab_state_v1";
 const NOTES_KEY = "newtab_notes_v1";
 const BG_STORAGE_KEY = "newtab_custom_bg_v1";
 const BG_MAX_FILE_BYTES = 25 * 1024 * 1024;
-const BG_MAX_DATA_URL_LEN = 1_500_000;
+const BG_MAX_DATA_URL_LEN = 900_000;
 const BG_MAX_WIDTH = 1920;
 const BG_MAX_HEIGHT = 1080;
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -19,7 +19,7 @@ const DEFAULT_SHORTCUTS = [
   { id: "calendar", name: "Google Calendar", url: "https://calendar.google.com/", icon: "calendar" },
   { id: "chatgpt", name: "ChatGPT", url: "https://chatgpt.com/", icon: "chatgpt" },
   { id: "vercel", name: "Vercel", url: "https://vercel.com/", icon: "vercel" },
-  { id: "hola", name: "hola", url: "https://ntfy.sh/belal-hola-vault", icon: "ntfy" },
+  { id: "mdn", name: "MDN", url: "https://developer.mozilla.org/", icon: "mdn" },
 ];
 
 const DEFAULT_SETTINGS = {
@@ -112,6 +112,13 @@ const ICONS = {
     color: "currentColor",
     paths: [{ d: "M12 4 21 19.5H3L12 4Z", fill: "currentColor" }],
   },
+  mdn: {
+    color: "#2a9d8f",
+    paths: [
+      { d: "M4 6h16v12H4z", stroke: "currentColor", sw: "2" },
+      { d: "M8 15V9l3 3 3-3v6", stroke: "currentColor", sw: "2" },
+    ],
+  },
   ntfy: {
     color: "#2a9d8f",
     paths: [
@@ -149,6 +156,7 @@ function inferIconFromUrl(url) {
     if (host === "calendar.google.com") return "calendar";
     if (host === "chatgpt.com" || host === "chat.openai.com" || host === "openai.com") return "chatgpt";
     if (host === "vercel.com" || host.endsWith(".vercel.com")) return "vercel";
+    if (host === "developer.mozilla.org") return "mdn";
     if (host === "ntfy.sh" || host.endsWith(".ntfy.sh")) return "ntfy";
   } catch {
     // Fall back to monogram
@@ -446,9 +454,6 @@ function addResourceHint(rel, href) {
   const link = document.createElement("link");
   link.rel = rel;
   link.href = href;
-  if (rel === "preconnect") {
-    link.crossOrigin = "anonymous";
-  }
   document.head.appendChild(link);
 }
 
@@ -506,17 +511,26 @@ function renderTiles() {
     a.appendChild(nameSpan);
 
     let navigatingFromPointerDown = false;
+    let pointerResetTimer = null;
+    const clearPointerNav = () => {
+      navigatingFromPointerDown = false;
+      clearTimeout(pointerResetTimer);
+      pointerResetTimer = null;
+    };
     a.addEventListener("pointerenter", () => warmOrigin(shortcut.url), { passive: true });
     a.addEventListener("focusin", () => warmOrigin(shortcut.url));
     a.addEventListener("pointerdown", (e) => {
-      if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+      if (e.pointerType === "mouse" && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
         navigatingFromPointerDown = true;
+        clearTimeout(pointerResetTimer);
+        pointerResetTimer = setTimeout(clearPointerNav, 1500);
         window.location.assign(shortcut.url);
       }
     });
+    a.addEventListener("pointercancel", clearPointerNav);
     a.addEventListener("click", (e) => {
       if (navigatingFromPointerDown) {
-        navigatingFromPointerDown = false;
+        clearPointerNav();
         e.preventDefault();
       }
     });
@@ -867,6 +881,13 @@ setTheme.addEventListener("change", () => {
 });
 
 setTileSize.addEventListener("input", () => {
+  const nextSize = Number(setTileSize.value);
+  state.settings.tileSize = nextSize;
+  document.documentElement.style.setProperty("--tile", `${nextSize}px`);
+  tileSizeVal.textContent = String(nextSize);
+});
+
+setTileSize.addEventListener("change", () => {
   state.settings.tileSize = Number(setTileSize.value);
   saveState();
   applySettings();
@@ -891,8 +912,9 @@ function writeLocalCustomBg(dataUrl) {
     } else {
       localStorage.removeItem(BG_STORAGE_KEY);
     }
+    return true;
   } catch {
-    // Ignore storage quota errors
+    return false;
   }
 }
 
@@ -984,13 +1006,25 @@ bgFileInput.addEventListener("change", async () => {
   settingsStatus.textContent = "Optimizing background...";
   try {
     const dataUrl = await compressBackgroundImage(file);
-    writeLocalCustomBg(dataUrl);
+    const cachedLocally = writeLocalCustomBg(dataUrl);
+    let savedRemotely = false;
     if (hasChromeStorage) {
-      await chrome.storage.local.set({ [BG_STORAGE_KEY]: dataUrl }).catch(() => {});
+      try {
+        await chrome.storage.local.set({ [BG_STORAGE_KEY]: dataUrl });
+        savedRemotely = true;
+      } catch {
+        savedRemotely = false;
+      }
+    }
+    if (!cachedLocally && !savedRemotely) {
+      settingsStatus.textContent = "Background image exceeds browser storage quota.";
+      return;
     }
     applyCustomBackground(dataUrl);
     const kb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
-    settingsStatus.textContent = `Background saved and cached (${kb} KB).`;
+    settingsStatus.textContent = cachedLocally
+      ? `Background saved and cached (${kb} KB).`
+      : `Background saved (${kb} KB), but too large for instant pre-paint cache.`;
   } catch (err) {
     settingsStatus.textContent = err instanceof Error ? err.message : "Could not load image.";
   }
@@ -1060,6 +1094,11 @@ resetBtn.addEventListener("click", () => {
   const fresh = sanitizeState(null);
   state.shortcuts = fresh.shortcuts;
   state.settings = fresh.settings;
+  writeLocalCustomBg(null);
+  if (hasChromeStorage) {
+    chrome.storage.local.remove(BG_STORAGE_KEY).catch(() => {});
+  }
+  applyCustomBackground(null);
   saveState();
   renderTiles();
   applySettings();

@@ -219,7 +219,7 @@ schedulePreviewClock();
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
-function selectTab(targetTab, focusTab) {
+function selectTab(targetTab, focusTab, shouldScroll = false) {
   for (const tab of tabs) {
     const active = tab === targetTab;
     tab.setAttribute("aria-selected", String(active));
@@ -239,12 +239,14 @@ function selectTab(targetTab, focusTab) {
   if (focusTab) {
     targetTab.focus();
   }
-  targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (shouldScroll) {
+    targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
 }
 
 for (let i = 0; i < tabs.length; i++) {
   const tab = tabs[i];
-  tab.addEventListener("click", () => selectTab(tab, false));
+  tab.addEventListener("click", () => selectTab(tab, false, true));
   tab.addEventListener("keydown", (e) => {
     let nextIdx = -1;
     if (e.key === "ArrowRight") nextIdx = (i + 1) % tabs.length;
@@ -253,7 +255,7 @@ for (let i = 0; i < tabs.length; i++) {
     else if (e.key === "End") nextIdx = tabs.length - 1;
     if (nextIdx >= 0) {
       e.preventDefault();
-      selectTab(tabs[nextIdx], true);
+      selectTab(tabs[nextIdx], true, true);
     }
   });
 }
@@ -261,19 +263,46 @@ for (let i = 0; i < tabs.length; i++) {
 for (const panel of panels) {
   panel.addEventListener("beforematch", () => {
     const matchTab = tabs.find((t) => t.dataset.panel === panel.id);
-    if (matchTab) selectTab(matchTab, false);
+    if (matchTab) selectTab(matchTab, false, true);
   });
 }
 
-// Auto-select matching browser tab on initial visit
+// Auto-select matching browser tab on initial visit without scrolling
 (function autoSelectBrowserTab() {
   const ua = navigator.userAgent;
   if (navigator.brave) {
-    selectTab(document.getElementById("tab-brave"), false);
+    selectTab(document.getElementById("tab-brave"), false, false);
   } else if (/Edg\//i.test(ua)) {
-    selectTab(document.getElementById("tab-edge"), false);
+    selectTab(document.getElementById("tab-edge"), false, false);
   } else if (/Chrome\//i.test(ua)) {
-    selectTab(document.getElementById("tab-chrome"), false);
+    selectTab(document.getElementById("tab-chrome"), false, false);
+  }
+})();
+
+// ---------------------------------------------------------------------------
+// Release verification metadata (size + SHA-256)
+// ---------------------------------------------------------------------------
+(async function loadReleaseMeta() {
+  const metaSize = document.getElementById("release-size");
+  const metaSha = document.getElementById("release-sha");
+  const copyShaBtn = document.getElementById("copy-sha-btn");
+  if (!metaSize || !metaSha || !copyShaBtn) return;
+  try {
+    const res = await fetch("downloads/release.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.bytes === "number" && data.bytes > 0) {
+      metaSize.textContent = `${Math.max(1, Math.round(data.bytes / 1024))} KB`;
+    }
+    if (typeof data.sha256 === "string" && /^[0-9a-f]{64}$/i.test(data.sha256)) {
+      const shortSha = `${data.sha256.slice(0, 12)}...${data.sha256.slice(-8)}`;
+      metaSha.textContent = shortSha;
+      metaSha.title = data.sha256;
+      copyShaBtn.dataset.copy = data.sha256;
+      copyShaBtn.hidden = false;
+    }
+  } catch {
+    // Keep clean static fallback
   }
 })();
 
