@@ -4,11 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <title>New Tab — Fast, Local-First Browser Extension</title>
+    <title>Hola — Open a tab. Breathe.</title>
     <meta
       name="description"
-      content="Download and sideload New Tab v1.2.0 directly into Microsoft Edge, Google Chrome, or Brave. Zero tracking, zero stores, instant startup, cached custom backgrounds."
+      content="Zero tracking, zero store accounts, zero bloat. Download Hola v1.2.0 directly for Microsoft Edge, Google Chrome, or Brave."
     />
+    <meta name="author" content="Belal Waheed" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="new tab extension, manifest v3, chrome extension, edge extension, brave extension, minimal new tab, zero dependency, privacy first, vanilla js"
+    />
+    <link rel="canonical" href="https://belal-waheed.github.io/hola-b/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hola" />
+    <meta property="og:title" content="Hola — Open a tab. Breathe." />
+    <meta
+      property="og:description"
+      content="Zero tracking, zero store accounts, zero bloat. Fast, zero-dependency Manifest V3 New Tab extension with cached custom backgrounds and keyboard-first search."
+    />
+    <meta property="og:url" content="https://belal-waheed.github.io/hola-b/" />
+    <meta property="og:image" content="https://belal-waheed.github.io/hola-b/assets/og-banner.jpg" />
+    <meta property="og:image:alt" content="Hola — Open a tab. Breathe." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hola — Open a tab. Breathe." />
+    <meta
+      name="twitter:description"
+      content="Zero tracking, zero store accounts, zero bloat. Fast, zero-dependency Manifest V3 New Tab extension."
+    />
+    <meta name="twitter:image" content="https://belal-waheed.github.io/hola-b/assets/og-banner.jpg" />
+    <meta name="twitter:image:alt" content="Hola — Open a tab. Breathe." />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
     <link rel="stylesheet" href="site.css" />
     <script src="site.js" defer></script>
@@ -18,9 +43,11 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#top">
-          <img src="assets/icon-32.png" width="28" height="28" alt="" class="brand-icon" />
-          <span class="brand-name">New Tab</span>
+        <a class="brand" href="#top" aria-label="Hola">
+          <span class="brand-lockup">
+            <img src="assets/icon-32.png" width="28" height="28" alt="" class="brand-icon" />
+            <span class="brand-name">ola</span>
+          </span>
           <span class="brand-version">v1.2.0</span>
         </a>
 
@@ -29,6 +56,7 @@
           <a href="#install">Install</a>
           <a href="#shortcuts">Shortcuts</a>
           <a href="#faq">FAQ</a>
+          <a href="https://github.com/belal-waheed/hola-b">Source</a>
         </nav>
 
         <div class="header-actions">
@@ -58,8 +86,8 @@
 
           <a
             class="btn btn-primary btn-sm"
-            href="downloads/new-tab-latest.zip"
-            download="new-tab-v1.2.0.zip"
+            href="downloads/hola-latest.zip"
+            download="hola-v1.2.0.zip"
           >
             Download .zip
           </a>
@@ -70,16 +98,16 @@
     <main id="top">
       <section class="hero container" id="preview">
         <div class="hero-copy">
-          <h1>A fast New Tab page you own.</h1>
+          <h1>Open a tab. Breathe.</h1>
           <p class="hero-sub">
-            Zero tracking, zero store accounts, zero bloat. Download the zip, load it unpacked in 30 seconds, and open every new tab instantly with cached themes, custom backgrounds, and keyboard-first search.
+            Zero tracking, zero store accounts, zero bloat. Download Hola, load it unpacked in 30 seconds, and open every new tab instantly with cached themes, custom backgrounds, and keyboard-first search.
           </p>
 
           <div class="hero-cta">
             <a
               class="btn btn-primary btn-lg"
-              href="downloads/new-tab-latest.zip"
-              download="new-tab-v1.2.0.zip"
+              href="downloads/hola-latest.zip"
+              download="hola-v1.2.0.zip"
             >
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -87,9 +115,18 @@
                   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
                 </g>
               </svg>
-              Download Extension (.zip)
+              Download Hola (.zip)
             </a>
             <a class="btn btn-secondary btn-lg" href="#install">30-Second Install Guide</a>
+          </div>
+
+          <div class="release-meta" aria-label="Release verification">
+            <span>v1.2.0</span>
+            <span aria-hidden="true">/</span>
+            <span id="release-size">~22 KB</span>
+            <span aria-hidden="true">/</span>
+            <span>SHA-256: <code id="release-sha">downloads/release.json</code></span>
+            <button id="copy-sha-btn" type="button" class="copy-btn" data-copy="" hidden>Copy SHA-256</button>
           </div>
 
           <ul class="trust-row" aria-label="Extension highlights">
@@ -105,7 +142,7 @@
             <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <div class="preview-address">New Tab — Interactive Preview</div>
+            <div class="preview-address">Hola — Interactive Preview</div>
             <div class="preview-themes" role="group" aria-label="Preview theme">
               <button type="button" class="theme-chip" data-theme-target="aurora" aria-pressed="true">Aurora Dark</button>
               <button type="button" class="theme-chip" data-theme-target="aurora-light" aria-pressed="false">Aurora Light</button>
@@ -203,7 +240,7 @@
                     <div class="step-body">
                       <h3>Download the extension zip</h3>
                       <p>
-                        Grab <a href="downloads/new-tab-latest.zip" download="new-tab-v1.2.0.zip">new-tab-v1.2.0.zip</a> (direct download, no sign-in).
+                        Grab <a href="downloads/hola-latest.zip" download="hola-v1.2.0.zip">hola-v1.2.0.zip</a> (direct download, no sign-in).
                       </p>
                     </div>
                   </li>
@@ -212,7 +249,7 @@
                     <div class="step-body">
                       <h3>Unzip to a permanent folder</h3>
                       <p>
-                        Extract the archive into a folder you will not delete, such as <code>Documents\new-tab-ext</code>. The browser reads directly from this folder.
+                        Extract the archive into a folder you will not delete, such as <code>Documents\hola-ext</code>. The browser reads directly from this folder.
                       </p>
                     </div>
                   </li>
@@ -259,7 +296,7 @@
                     <div class="step-body">
                       <h3>Download the extension zip</h3>
                       <p>
-                        Grab <a href="downloads/new-tab-latest.zip" download="new-tab-v1.2.0.zip">new-tab-v1.2.0.zip</a> (direct download, no sign-in).
+                        Grab <a href="downloads/hola-latest.zip" download="hola-v1.2.0.zip">hola-v1.2.0.zip</a> (direct download, no sign-in).
                       </p>
                     </div>
                   </li>
@@ -268,7 +305,7 @@
                     <div class="step-body">
                       <h3>Unzip to a permanent folder</h3>
                       <p>
-                        Extract the archive into a folder you keep, such as <code>Documents\new-tab-ext</code>. Moving or deleting it later will disable the extension.
+                        Extract the archive into a folder you keep, such as <code>Documents\hola-ext</code>. Moving or deleting it later will disable the extension.
                       </p>
                     </div>
                   </li>
@@ -299,7 +336,7 @@
                     <div class="step-body">
                       <h3>Open a new tab</h3>
                       <p>
-                        Press <kbd>Ctrl+T</kbd> (or <kbd>Cmd+T</kbd> on macOS). Chrome opens New Tab immediately and keeps it active locally.
+                        Press <kbd>Ctrl+T</kbd> (or <kbd>Cmd+T</kbd> on macOS). Chrome opens Hola immediately and keeps it active locally.
                       </p>
                     </div>
                   </li>
@@ -315,7 +352,7 @@
                     <div class="step-body">
                       <h3>Download the extension zip</h3>
                       <p>
-                        Grab <a href="downloads/new-tab-latest.zip" download="new-tab-v1.2.0.zip">new-tab-v1.2.0.zip</a> (works in Brave, Vivaldi, Arc, Opera, and Chromium).
+                        Grab <a href="downloads/hola-latest.zip" download="hola-v1.2.0.zip">hola-v1.2.0.zip</a> (works in Brave, Vivaldi, Arc, Opera, and Chromium).
                       </p>
                     </div>
                   </li>
@@ -324,7 +361,7 @@
                     <div class="step-body">
                       <h3>Unzip to a permanent folder</h3>
                       <p>
-                        Extract the archive into a folder you will not delete, such as <code>Documents\new-tab-ext</code>.
+                        Extract the archive into a folder you will not delete, such as <code>Documents\hola-ext</code>.
                       </p>
                     </div>
                   </li>
@@ -500,6 +537,13 @@
           </details>
 
           <details class="faq-item">
+            <summary>Why do I occasionally see a "Disable developer mode extensions" prompt on Windows?</summary>
+            <p>
+              Edge and Chrome show that prompt periodically for any extension loaded directly from a folder instead of a store. It is normal and safe to dismiss — just keep the unzipped folder in a permanent location like <code>Documents\hola-ext</code> rather than <code>Downloads</code> so clearing downloads never breaks the extension.
+            </p>
+          </details>
+
+          <details class="faq-item">
             <summary>Does this extension send any data or make background network requests?</summary>
             <p>
               No. Its Content Security Policy sets <code>connect-src 'none'</code>, and there are zero analytics, telemetry, remote fonts, or external scripts. Network connections only occur when you open a link, submit a search, or hover a shortcut to pre-warm its origin.
@@ -511,17 +555,23 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div class="footer-brand">
-          <img src="assets/icon-32.png" width="20" height="20" alt="" />
-          <span>New Tab v1.2.0</span>
+        <div class="footer-brand" aria-label="Hola">
+          <span class="footer-lockup">
+            <img src="assets/icon-32.png" width="20" height="20" alt="" class="brand-icon" />
+            <span>ola</span>
+          </span>
+          <span class="brand-version">v1.2.0</span>
         </div>
         <div class="footer-links">
-          <a href="downloads/new-tab-latest.zip" download="new-tab-v1.2.0.zip">Download .zip</a>
+          <a href="downloads/hola-latest.zip" download="hola-v1.2.0.zip">Download .zip</a>
           <a href="#install">Install guide</a>
           <a href="#shortcuts">Shortcuts</a>
           <a href="#faq">FAQ</a>
+          <a href="https://github.com/belal-waheed/hola-b">Source</a>
+          <a href="https://github.com/belal-waheed/hola-b/issues">Issues</a>
+          <a href="https://github.com/belal-waheed/hola-b/releases">Releases</a>
         </div>
-        <p class="footer-note">Zero tracking. Strict Manifest V3 CSP. 100% local.</p>
+        <p class="footer-note">Zero tracking. Strict Manifest V3 CSP. MIT License.</p>
       </div>
     </footer>
   </body>
