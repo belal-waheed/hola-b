@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="aurora">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>New Tab</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header id="clock-section" class="clock-block">
+        <time id="clock" class="clock">--:--</time>
+        <p id="date" class="date"></p>
+      </header>
+
+      <section id="search-section" class="search-block" aria-label="Search and filter">
+        <form id="search-form" class="search-form" autocomplete="off">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </g>
+          </svg>
+          <span id="bang-badge" class="bang-badge" hidden></span>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search web, !gh !yt !mdn !gpt, or filter shortcuts"
+            aria-label="Search or filter shortcuts"
+            spellcheck="false"
+          />
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        </form>
+        <p id="search-hint" class="search-hint" aria-live="polite"></p>
+      </section>
+
+      <section class="tiles-block" aria-label="Shortcuts">
+        <ul id="tiles" class="tiles"></ul>
+      </section>
+    </main>
+
+    <aside id="notes-drawer" class="notes-drawer" aria-label="Scratchpad" hidden>
+      <div class="notes-header">
+        <span class="notes-title">Scratchpad</span>
+        <button id="notes-close" type="button" class="icon-btn" aria-label="Close scratchpad">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <textarea
+        id="notes-input"
+        class="notes-input"
+        placeholder="Quick notes (saved locally)..."
+        spellcheck="false"
+      ></textarea>
+    </aside>
+
+    <div class="corner-actions">
+      <button
+        id="notes-toggle"
+        type="button"
+        class="corner-btn"
+        aria-label="Toggle scratchpad (Alt+N)"
+        aria-expanded="false"
+        title="Scratchpad (Alt+N)"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 4h11l3 3v13H5z" />
+            <path d="M9 11h6M9 15h4" />
+          </g>
+        </svg>
+      </button>
+
+      <button
+        id="settings-toggle"
+        type="button"
+        class="corner-btn"
+        aria-label="Settings"
+        title="Settings (,)"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3.2" />
+            <path
+              d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"
+            />
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <dialog id="tile-dialog" class="modal" closedby="any" aria-labelledby="tile-dialog-title">
+      <form id="tile-form" class="modal-card" method="dialog">
+        <div class="modal-header">
+          <h2 id="tile-dialog-title">Add shortcut</h2>
+          <button type="button" class="icon-btn" data-close-dialog="tile-dialog" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <label class="field">
+          <span>Name</span>
+          <input id="tile-name" type="text" required maxlength="36" placeholder="GitHub" />
+        </label>
+
+        <label class="field">
+          <span>URL</span>
+          <input id="tile-url" type="text" required placeholder="https://github.com/" />
+        </label>
+
+        <label class="field">
+          <span>Icon</span>
+          <select id="tile-icon">
+            <option value="auto">Auto detect</option>
+            <option value="github">GitHub</option>
+            <option value="gmail">Gmail</option>
+            <option value="youtube">YouTube</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="drive">Google Drive</option>
+            <option value="calendar">Google Calendar</option>
+            <option value="chatgpt">ChatGPT</option>
+            <option value="vercel">Vercel</option>
+            <option value="ntfy">ntfy</option>
+          </select>
+        </label>
+
+        <p id="tile-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button id="tile-delete" type="button" class="btn btn-danger" hidden>Delete</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" data-close-dialog="tile-dialog">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="settings-dialog" class="modal" closedby="any" aria-labelledby="settings-dialog-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="settings-dialog-title">Settings</h2>
+          <button type="button" class="icon-btn" data-close-dialog="settings-dialog" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="settings-grid">
+          <label class="toggle-row">
+            <span>Show clock</span>
+            <input id="set-show-clock" type="checkbox" />
+          </label>
+
+          <label class="toggle-row">
+            <span>24-hour clock</span>
+            <input id="set-24h" type="checkbox" />
+          </label>
+
+          <label class="toggle-row">
+            <span>Show search bar</span>
+            <input id="set-show-search" type="checkbox" />
+          </label>
+
+          <label class="field">
+            <span>Default search engine</span>
+            <select id="set-engine">
+              <option value="google">Google</option>
+              <option value="ddg">DuckDuckGo</option>
+              <option value="startpage">Startpage</option>
+              <option value="bing">Bing</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Theme</span>
+            <select id="set-theme">
+              <option value="aurora">Aurora Dark</option>
+              <option value="aurora-light">Aurora Light</option>
+              <option value="obsidian">Obsidian</option>
+              <option value="studio">Studio Light</option>
+              <option value="nordic">Nordic</option>
+              <option value="moss">Moss</option>
+            </select>
+          </label>
+
+          <div class="field">
+            <span>Custom background</span>
+            <div class="bg-actions">
+              <button id="bg-upload-btn" type="button" class="btn btn-ghost">Upload image</button>
+              <button id="bg-clear-btn" type="button" class="btn btn-ghost" hidden>Remove</button>
+              <input id="bg-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden />
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Tile size (<span id="tile-size-val">112</span>px)</span>
+            <input id="set-tile-size" type="range" min="88" max="136" step="4" />
+          </label>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="backup-row">
+          <button id="export-btn" type="button" class="btn btn-ghost">Export JSON</button>
+          <button id="import-btn" type="button" class="btn btn-ghost">Import JSON</button>
+          <button id="reset-btn" type="button" class="btn btn-danger">Reset defaults</button>
+          <input id="import-file" type="file" accept="application/json" hidden />
+        </div>
+        <p id="settings-status" class="form-status" aria-live="polite"></p>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "new-tab-ext",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Zero-dependency Chromium Manifest V3 New Tab extension",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "check:urls": "node scripts/check-urls.mjs",
+    "test": "node scripts/test.mjs",
+    "build": "node scripts/check-urls.mjs && node scripts/package-ext.mjs"
+  }
+}

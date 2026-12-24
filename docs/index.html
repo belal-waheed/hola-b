@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" data-site-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>New Tab — Fast, Local-First Browser Extension</title>
+    <meta
+      name="description"
+      content="Download and sideload New Tab v1.2.0 directly into Microsoft Edge, Google Chrome, or Brave. Zero tracking, zero stores, instant startup, cached custom backgrounds."
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <div class="site-backdrop" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <img src="assets/icon-32.png" width="28" height="28" alt="" class="brand-icon" />
+          <span class="brand-name">New Tab</span>
+          <span class="brand-version">v1.2.0</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#preview">Preview</a>
+          <a href="#install">Install</a>
+          <a href="#shortcuts">Shortcuts</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="site-theme-toggle"
+            type="button"
+            class="icon-action"
+            aria-label="Switch to light mode"
+            title="Toggle light/dark mode"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+              </g>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <a
+            class="btn btn-primary btn-sm"
+            href="downloads/new-tab-latest.zip"
+            download="new-tab-v1.2.0.zip"
+          >
+            Download .zip
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container" id="preview">
+        <div class="hero-copy">
+          <h1>A fast New Tab page you own.</h1>
+          <p class="hero-sub">
+            Zero tracking, zero store accounts, zero bloat. Download the zip, load it unpacked in 30 seconds, and open every new tab instantly with cached themes, custom backgrounds, and keyboard-first search.
+          </p>
+
+          <div class="hero-cta">
+            <a
+              class="btn btn-primary btn-lg"
+              href="downloads/new-tab-latest.zip"
+              download="new-tab-v1.2.0.zip"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5" />
+                  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                </g>
+              </svg>
+              Download Extension (.zip)
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#install">30-Second Install Guide</a>
+          </div>
+
+          <ul class="trust-row" aria-label="Extension highlights">
+            <li>Zero network calls</li>
+            <li>Manifest V3</li>
+            <li>Cached local wallpapers</li>
+            <li>100% local storage</li>
+          </ul>
+        </div>
+
+        <div class="preview-shell" aria-label="Interactive New Tab preview">
+          <div class="preview-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="preview-address">New Tab — Interactive Preview</div>
+            <div class="preview-themes" role="group" aria-label="Preview theme">
+              <button type="button" class="theme-chip" data-theme-target="aurora" aria-pressed="true">Aurora Dark</button>
+              <button type="button" class="theme-chip" data-theme-target="aurora-light" aria-pressed="false">Aurora Light</button>
+              <button type="button" class="theme-chip" data-theme-target="obsidian" aria-pressed="false">Obsidian</button>
+              <button type="button" class="theme-chip" data-theme-target="studio" aria-pressed="false">Studio</button>
+              <button type="button" class="theme-chip" data-theme-target="nordic" aria-pressed="false">Nordic</button>
+              <button type="button" class="theme-chip" data-theme-target="moss" aria-pressed="false">Moss</button>
+            </div>
+          </div>
+
+          <div id="preview-canvas" class="preview-canvas" data-preview-theme="aurora">
+            <div class="preview-backdrop" aria-hidden="true"></div>
+            <div class="preview-content">
+              <div class="preview-clock-block">
+                <time id="preview-clock" class="preview-clock">12:00</time>
+                <p id="preview-date" class="preview-date"></p>
+              </div>
+
+              <div class="preview-search-wrap">
+                <form id="preview-search-form" class="preview-search-form" autocomplete="off">
+                  <svg class="preview-search-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                    </g>
+                  </svg>
+                  <span id="preview-bang-badge" class="preview-bang-badge" hidden></span>
+                  <input
+                    id="preview-search"
+                    class="preview-search-input"
+                    type="search"
+                    placeholder="Try typing !gh react, !yt music, or git"
+                    aria-label="Try the interactive preview search bar"
+                    spellcheck="false"
+                  />
+                  <kbd class="preview-kbd" aria-hidden="true">/</kbd>
+                </form>
+                <p id="preview-hint" class="preview-hint" aria-live="polite"></p>
+              </div>
+
+              <ul id="preview-tiles" class="preview-tiles" aria-label="Sample shortcut tiles"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="install">
+        <div class="section-head">
+          <h2>Direct install in 30 seconds</h2>
+          <p>
+            No store account or sign-in required. Pick your browser below, unzip once into a folder you keep, and load it directly.
+          </p>
+        </div>
+
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="Choose your browser">
+            <button
+              type="button"
+              role="tab"
+              id="tab-edge"
+              aria-selected="true"
+              tabindex="0"
+              data-panel="panel-edge"
+            >
+              Microsoft Edge
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-chrome"
+              aria-selected="false"
+              tabindex="-1"
+              data-panel="panel-chrome"
+            >
+              Google Chrome
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-brave"
+              aria-selected="false"
+              tabindex="-1"
+              data-panel="panel-brave"
+            >
+              Brave &amp; Chromium
+            </button>
+          </div>
+
+          <div class="tabpanels">
+            <div role="tabpanel" id="panel-edge" aria-labelledby="tab-edge" tabindex="0">
+              <div class="panel-card">
+                <ol class="install-steps">
+                  <li>
+                    <span class="step-num" aria-hidden="true">1</span>
+                    <div class="step-body">
+                      <h3>Download the extension zip</h3>
+                      <p>
+                        Grab <a href="downloads/new-tab-latest.zip" download="new-tab-v1.2.0.zip">new-tab-v1.2.0.zip</a> (direct download, no sign-in).
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">2</span>
+                    <div class="step-body">
+                      <h3>Unzip to a permanent folder</h3>
+                      <p>
+                        Extract the archive into a folder you will not delete, such as <code>Documents\new-tab-ext</code>. The browser reads directly from this folder.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">3</span>
+                    <div class="step-body">
+                      <h3>Open Edge Extensions</h3>
+                      <p>
+                        Browsers block clicking internal settings links from web pages. Copy the address below, paste it into your address bar, and press <kbd>Enter</kbd>.
+                      </p>
+                      <div class="copy-box">
+                        <code>edge://extensions</code>
+                        <button type="button" class="copy-btn" data-copy="edge://extensions">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">4</span>
+                    <div class="step-body">
+                      <h3>Enable Developer mode and load unpacked</h3>
+                      <p>
+                        Turn on <strong>Developer mode</strong> in the left sidebar, click <strong>Load unpacked</strong>, and select the unzipped folder containing <code>manifest.json</code>.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">5</span>
+                    <div class="step-body">
+                      <h3>Confirm your new tab page</h3>
+                      <p>
+                        Press <kbd>Ctrl+T</kbd> to open a new tab. When Edge asks whether to keep the change to your new tab page, click <strong>Keep changes</strong>.
+                      </p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-chrome" aria-labelledby="tab-chrome" hidden="until-found">
+              <div class="panel-card">
+                <ol class="install-steps">
+                  <li>
+                    <span class="step-num" aria-hidden="true">1</span>
+                    <div class="step-body">
+                      <h3>Download the extension zip</h3>
+                      <p>
+                        Grab <a href="downloads/new-tab-latest.zip" download="new-tab-v1.2.0.zip">new-tab-v1.2.0.zip</a> (direct download, no sign-in).
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">2</span>
+                    <div class="step-body">
+                      <h3>Unzip to a permanent folder</h3>
+                      <p>
+                        Extract the archive into a folder you keep, such as <code>Documents\new-tab-ext</code>. Moving or deleting it later will disable the extension.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">3</span>
+                    <div class="step-body">
+                      <h3>Open Chrome Extensions</h3>
+                      <p>
+                        Copy the address below, paste it into Chrome's address bar, and press <kbd>Enter</kbd>.
+                      </p>
+                      <div class="copy-box">
+                        <code>chrome://extensions</code>
+                        <button type="button" class="copy-btn" data-copy="chrome://extensions">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">4</span>
+                    <div class="step-body">
+                      <h3>Turn on Developer mode and load unpacked</h3>
+                      <p>
+                        Flip <strong>Developer mode</strong> in the top-right corner, click <strong>Load unpacked</strong>, and choose the unzipped folder with <code>manifest.json</code>.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">5</span>
+                    <div class="step-body">
+                      <h3>Open a new tab</h3>
+                      <p>
+                        Press <kbd>Ctrl+T</kbd> (or <kbd>Cmd+T</kbd> on macOS). Chrome opens New Tab immediately and keeps it active locally.
+                      </p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-brave" aria-labelledby="tab-brave" hidden="until-found">
+              <div class="panel-card">
+                <ol class="install-steps">
+                  <li>
+                    <span class="step-num" aria-hidden="true">1</span>
+                    <div class="step-body">
+                      <h3>Download the extension zip</h3>
+                      <p>
+                        Grab <a href="downloads/new-tab-latest.zip" download="new-tab-v1.2.0.zip">new-tab-v1.2.0.zip</a> (works in Brave, Vivaldi, Arc, Opera, and Chromium).
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">2</span>
+                    <div class="step-body">
+                      <h3>Unzip to a permanent folder</h3>
+                      <p>
+                        Extract the archive into a folder you will not delete, such as <code>Documents\new-tab-ext</code>.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">3</span>
+                    <div class="step-body">
+                      <h3>Open the Extensions page</h3>
+                      <p>
+                        Copy the address below (or use <code>chrome://extensions</code> in other Chromium browsers), paste it into the address bar, and press <kbd>Enter</kbd>.
+                      </p>
+                      <div class="copy-box">
+                        <code>brave://extensions</code>
+                        <button type="button" class="copy-btn" data-copy="brave://extensions">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">4</span>
+                    <div class="step-body">
+                      <h3>Enable Developer mode and load unpacked</h3>
+                      <p>
+                        Enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the extracted folder containing <code>manifest.json</code>.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="step-num" aria-hidden="true">5</span>
+                    <div class="step-body">
+                      <h3>Verify your new tab override</h3>
+                      <p>
+                        Open a new tab (<kbd>Ctrl+T</kbd>). In Brave, if you have a custom dashboard override enabled in settings, set New Tab page to use the extension.
+                      </p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <p id="copy-status" class="sr-only" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section container" id="shortcuts">
+        <div class="section-head">
+          <h2>Built for speed, keyboard first</h2>
+          <p>Everything runs locally with zero external dependencies, zero analytics, and strict Manifest V3 CSP.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Instant zero-flash startup</h3>
+            <p>A synchronous bootstrap script restores your theme, tile sizing, and visibility before first paint.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <circle cx="9" cy="10" r="1.5" />
+                  <path d="m21 15-4.5-4.5L7 20" />
+                </g>
+              </svg>
+            </div>
+            <h3>Cached custom backgrounds</h3>
+            <p>Upload any image up to 25 MB. It compresses to WebP locally and caches for immediate rendering every tab.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.5 2" />
+                </g>
+              </svg>
+            </div>
+            <h3>Hover-warmed shortcuts</h3>
+            <p>Idle DNS/TLS preconnect, hover warm-up, and pointer-down launch remove browser click delays.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 7v5c0 4.6 3.4 8.3 8 9 4.6-.7 8-4.4 8-9V7l-8-4Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </g>
+              </svg>
+            </div>
+            <h3>Private scratchpad &amp; backup</h3>
+            <p>Local notes sync across open tabs via browser storage, with one-click JSON export and import.</p>
+          </article>
+        </div>
+
+        <div class="tables-grid">
+          <div class="table-card">
+            <h3>Keyboard shortcuts</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Key</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><kbd>/</kbd></td><td>Focus the search bar</td></tr>
+                <tr><td><kbd>1</kbd>–<kbd>9</kbd></td><td>Open shortcut tile 1 through 9</td></tr>
+                <tr><td><kbd>Enter</kbd></td><td>Search default engine, open URL, or run bang</td></tr>
+                <tr><td><kbd>Shift+Enter</kbd></td><td>Open first matching tile while filtering</td></tr>
+                <tr><td><kbd>Alt+N</kbd></td><td>Toggle local scratchpad drawer</td></tr>
+                <tr><td><kbd>,</kbd></td><td>Open Settings</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Close drawer, close dialog, or clear search</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-card">
+            <h3>Search bangs</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Prefix</th>
+                  <th scope="col">Searches</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>!g</code></td><td>Google</td></tr>
+                <tr><td><code>!ddg</code></td><td>DuckDuckGo</td></tr>
+                <tr><td><code>!gh</code></td><td>GitHub</td></tr>
+                <tr><td><code>!yt</code></td><td>YouTube</td></tr>
+                <tr><td><code>!mdn</code></td><td>MDN Web Docs</td></tr>
+                <tr><td><code>!npm</code></td><td>npm Registry</td></tr>
+                <tr><td><code>!gpt</code></td><td>ChatGPT</td></tr>
+                <tr><td><code>!w</code></td><td>Wikipedia</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="faq">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Why isn't there a one-click website button that installs it directly into my browser?</summary>
+            <p>
+              Modern Chromium browsers (Edge, Chrome, Brave) block external websites from silently installing extensions as a security safeguard. Direct zip download plus <strong>Load unpacked</strong> takes about 30 seconds once and keeps everything completely independent of extension stores and accounts.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do uploaded backgrounds open instantly without flickering?</summary>
+            <p>
+              When you upload an image in Settings, the extension resizes it to fit 1920&times;1080 and compresses it to WebP (up to 1.5 MB) right in your browser. It stores a synchronous copy in <code>localStorage</code> read before first paint by <code>boot.js</code>, mirrored to <code>chrome.storage.local</code> for durability across open tabs.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I update to a newer version without losing my shortcuts?</summary>
+            <p>
+              Open Settings and click <strong>Export JSON</strong> as a backup first. Extract the new zip over the same folder you loaded originally, then click the <strong>Reload</strong> icon on the extension card in <code>edge://extensions</code> or <code>chrome://extensions</code>. If you ever switch folders, import your JSON backup.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does this extension send any data or make background network requests?</summary>
+            <p>
+              No. Its Content Security Policy sets <code>connect-src 'none'</code>, and there are zero analytics, telemetry, remote fonts, or external scripts. Network connections only occur when you open a link, submit a search, or hover a shortcut to pre-warm its origin.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="assets/icon-32.png" width="20" height="20" alt="" />
+          <span>New Tab v1.2.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="downloads/new-tab-latest.zip" download="new-tab-v1.2.0.zip">Download .zip</a>
+          <a href="#install">Install guide</a>
+          <a href="#shortcuts">Shortcuts</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <p class="footer-note">Zero tracking. Strict Manifest V3 CSP. 100% local.</p>
+      </div>
+    </footer>
+  </body>
+</html>
