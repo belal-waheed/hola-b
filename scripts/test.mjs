@@ -104,10 +104,12 @@ check("version parity across package.json, manifest.json, release.json, and docs
   assert.ok(!html.includes("new-tab-latest.zip"), "Stale new-tab-latest.zip reference in docs/index.html");
 });
 
-check("boot.js defaults to aurora, supports amber, and hydrates cached custom background", () => {
+check("boot.js defaults to aurora, supports the 4 unified themes, and hydrates cached background", () => {
   const boot = fs.readFileSync(path.join(root, "boot.js"), "utf8");
   assert.ok(boot.includes('var theme = "aurora";'), "boot.js must default to aurora");
-  assert.ok(boot.includes("amber: true"), "boot.js must allow amber theme");
+  for (const t of ["amber: true", "aurora: true", "studio: true", "nordic: true"]) {
+    assert.ok(boot.includes(t), `boot.js must allow ${t}`);
+  }
   assert.ok(boot.includes("newtab_custom_bg_v1"), "boot.js must read cached custom background");
 });
 

@@ -17,8 +17,8 @@ Hola is a fast, zero-dependency, strict-CSP Manifest V3 New Tab browser extensio
 
 ## Features
 - Synchronous zero-flash boot script (`boot.js`) restoring theme, cached background, tile size, and visibility before first paint.
-- Seven built-in themes: Amber, Aurora Dark (default), Aurora Light, Obsidian, Studio Light, Nordic, and Moss.
-- Four optional zero-permission companion browser-frame themes (Amber, Aurora Dark, Studio Light, Nordic) that automatically sync with Hola New Tab via `chrome.management`.
+- Four unified themes across both the browser frame and New Tab page: Amber, Aurora Dark (default), Studio Light, and Nordic.
+- Four matching zero-permission companion browser-frame themes that automatically sync with Hola New Tab via `chrome.management`.
 - Client-side custom background upload resized to 1920x1080 and compressed to WebP (<= 900 KB data URL budget) cached in `localStorage` and mirrored to `chrome.storage.local`.
 - Fast shortcut navigation using idle `dns-prefetch` + top-4 credentialed `preconnect`, hover/focus `preconnect`, and immediate mouse `pointerdown` launch with a dedicated drag handle.
 - Local scratchpad drawer (`Alt+N`) with cross-tab sync and JSON backup/restore.

@@ -68,7 +68,8 @@ themeToggle.addEventListener("click", () => {
 // ---------------------------------------------------------------------------
 // Interactive New Tab preview
 // ---------------------------------------------------------------------------
-const previewCanvas = document.getElementById("preview-canvas");
+const previewShell = document.getElementById("preview-shell");
+const previewSyncPill = document.getElementById("preview-sync-pill");
 const previewClock = document.getElementById("preview-clock");
 const previewDate = document.getElementById("preview-date");
 const previewSearchForm = document.getElementById("preview-search-form");
@@ -193,10 +194,20 @@ function updatePreviewSearch() {
   }
 }
 
+const THEME_LABELS = {
+  amber: "Amber",
+  aurora: "Aurora Dark",
+  studio: "Studio Light",
+  nordic: "Nordic",
+};
+
 for (const chip of themeChips) {
   chip.addEventListener("click", () => {
     const target = chip.dataset.themeTarget;
-    previewCanvas.dataset.previewTheme = target;
+    previewShell.dataset.previewTheme = target;
+    if (previewSyncPill) {
+      previewSyncPill.textContent = `Synced: ${THEME_LABELS[target] || target}`;
+    }
     for (const other of themeChips) {
       other.setAttribute("aria-pressed", String(other === chip));
     }
@@ -300,6 +311,15 @@ for (const panel of panels) {
       metaSha.title = data.sha256;
       copyShaBtn.dataset.copy = data.sha256;
       copyShaBtn.hidden = false;
+    }
+    if (Array.isArray(data.themes)) {
+      for (const theme of data.themes) {
+        if (!theme?.id || typeof theme.bytes !== "number") continue;
+        const kb = `${Math.max(1, Math.round(theme.bytes / 1024))} KB .zip`;
+        for (const el of document.querySelectorAll(`[data-theme-size="${theme.id}"]`)) {
+          el.textContent = kb;
+        }
+      }
     }
   } catch {
     // Keep clean static fallback

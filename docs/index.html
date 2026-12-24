@@ -7,13 +7,13 @@
     <title>Hola — Open a tab. Breathe.</title>
     <meta
       name="description"
-      content="Zero tracking, zero store accounts, zero bloat. Download Hola v1.3.0 directly for Microsoft Edge, Google Chrome, or Brave."
+      content="Zero tracking, zero store accounts, zero bloat. Download Hola v1.3.0 and its matching browser frame theme for Microsoft Edge, Google Chrome, or Brave."
     />
     <meta name="author" content="Belal Waheed" />
     <meta name="robots" content="index, follow" />
     <meta
       name="keywords"
-      content="new tab extension, manifest v3, chrome extension, edge extension, brave extension, minimal new tab, zero dependency, privacy first, vanilla js"
+      content="new tab extension, browser theme, manifest v3, chrome extension, edge extension, brave extension, minimal new tab, zero dependency, privacy first, vanilla js"
     />
     <link rel="canonical" href="https://belal-waheed.github.io/hola-b/" />
     <meta property="og:type" content="website" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="Hola — Open a tab. Breathe." />
     <meta
       property="og:description"
-      content="Zero tracking, zero store accounts, zero bloat. Fast, zero-dependency Manifest V3 New Tab extension with cached custom backgrounds and keyboard-first search."
+      content="Zero tracking, zero store accounts, zero bloat. Fast Manifest V3 New Tab extension with matching browser-frame themes that sync automatically."
     />
     <meta property="og:url" content="https://belal-waheed.github.io/hola-b/" />
     <meta property="og:image" content="https://belal-waheed.github.io/hola-b/assets/og-banner.jpg" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="Hola — Open a tab. Breathe." />
     <meta
       name="twitter:description"
-      content="Zero tracking, zero store accounts, zero bloat. Fast, zero-dependency Manifest V3 New Tab extension."
+      content="Zero tracking, zero store accounts, zero bloat. Fast Manifest V3 New Tab extension with matching browser-frame themes."
     />
     <meta name="twitter:image" content="https://belal-waheed.github.io/hola-b/assets/og-banner.jpg" />
     <meta name="twitter:image:alt" content="Hola — Open a tab. Breathe." />
@@ -53,7 +53,7 @@
 
         <nav class="header-nav" aria-label="Primary">
           <a href="#preview">Preview</a>
-          <a href="#install">Install</a>
+          <a href="#install">Install Both</a>
           <a href="#shortcuts">Shortcuts</a>
           <a href="#faq">FAQ</a>
           <a href="https://github.com/belal-waheed/hola-b">Source</a>
@@ -84,13 +84,7 @@
             </svg>
           </button>
 
-          <a
-            class="btn btn-primary btn-sm"
-            href="downloads/hola-latest.zip"
-            download="hola-v1.3.0.zip"
-          >
-            Download .zip
-          </a>
+          <a class="btn btn-primary btn-sm" href="#install">Get Hola + Theme</a>
         </div>
       </div>
     </header>
@@ -100,7 +94,7 @@
         <div class="hero-copy">
           <h1>Open a tab. Breathe.</h1>
           <p class="hero-sub">
-            Zero tracking, zero store accounts, zero bloat. Download Hola, load it unpacked in 30 seconds, and open every new tab instantly with cached themes, custom backgrounds, and keyboard-first search.
+            Zero tracking, zero store accounts, zero bloat. Pair the Hola New Tab extension with a matching browser frame theme — switch the theme once, and your tabs, toolbar, and New Tab page stay in sync automatically.
           </p>
 
           <div class="hero-cta">
@@ -117,44 +111,84 @@
               </svg>
               Download Hola (.zip)
             </a>
-            <a class="btn btn-secondary btn-lg" href="#install">30-Second Install Guide</a>
+            <a class="btn btn-secondary btn-lg" href="#install">Install Both (30 sec)</a>
           </div>
 
           <div class="release-meta" aria-label="Release verification">
             <span>v1.3.0</span>
             <span aria-hidden="true">/</span>
-            <span id="release-size">~22 KB</span>
+            <span id="release-size">~23 KB</span>
             <span aria-hidden="true">/</span>
             <span>SHA-256: <code id="release-sha">downloads/release.json</code></span>
             <button id="copy-sha-btn" type="button" class="copy-btn" data-copy="" hidden>Copy SHA-256</button>
           </div>
 
           <ul class="trust-row" aria-label="Extension highlights">
+            <li>4 unified themes</li>
+            <li>Auto-synced frame &amp; New Tab</li>
             <li>Zero network calls</li>
             <li>Manifest V3</li>
-            <li>Cached local wallpapers</li>
-            <li>100% local storage</li>
           </ul>
         </div>
 
-        <div class="preview-shell" aria-label="Interactive New Tab preview">
-          <div class="preview-chrome">
-            <div class="window-dots" aria-hidden="true">
+        <div class="preview-toolbar">
+          <span class="preview-label">Preview full browser frame + New Tab together:</span>
+          <div class="preview-themes" role="group" aria-label="Preview unified theme">
+            <button type="button" class="theme-chip" data-theme-target="amber" aria-pressed="false">
+              <span class="chip-dot dot-amber" aria-hidden="true"></span>
+              Amber
+            </button>
+            <button type="button" class="theme-chip" data-theme-target="aurora" aria-pressed="true">
+              <span class="chip-dot dot-aurora" aria-hidden="true"></span>
+              Aurora Dark
+            </button>
+            <button type="button" class="theme-chip" data-theme-target="studio" aria-pressed="false">
+              <span class="chip-dot dot-studio" aria-hidden="true"></span>
+              Studio Light
+            </button>
+            <button type="button" class="theme-chip" data-theme-target="nordic" aria-pressed="false">
+              <span class="chip-dot dot-nordic" aria-hidden="true"></span>
+              Nordic
+            </button>
+          </div>
+        </div>
+
+        <div id="preview-shell" class="preview-shell" data-preview-theme="aurora" aria-label="Interactive browser frame and New Tab preview">
+          <div class="preview-tabstrip" aria-hidden="true">
+            <div class="window-dots">
               <span></span><span></span><span></span>
             </div>
-            <div class="preview-address">Hola — Interactive Preview</div>
-            <div class="preview-themes" role="group" aria-label="Preview theme">
-              <button type="button" class="theme-chip" data-theme-target="amber" aria-pressed="false">Amber</button>
-              <button type="button" class="theme-chip" data-theme-target="aurora" aria-pressed="true">Aurora Dark</button>
-              <button type="button" class="theme-chip" data-theme-target="aurora-light" aria-pressed="false">Aurora Light</button>
-              <button type="button" class="theme-chip" data-theme-target="obsidian" aria-pressed="false">Obsidian</button>
-              <button type="button" class="theme-chip" data-theme-target="studio" aria-pressed="false">Studio</button>
-              <button type="button" class="theme-chip" data-theme-target="nordic" aria-pressed="false">Nordic</button>
-              <button type="button" class="theme-chip" data-theme-target="moss" aria-pressed="false">Moss</button>
+            <div class="mock-tab is-active">
+              <span class="mock-tab-dot"></span>
+              <span>New Tab — Hola</span>
+            </div>
+            <div class="mock-tab">
+              <span>GitHub</span>
+            </div>
+            <div class="mock-tab">
+              <span>MDN Web Docs</span>
             </div>
           </div>
 
-          <div id="preview-canvas" class="preview-canvas" data-preview-theme="aurora">
+          <div class="preview-toolbar-row" aria-hidden="true">
+            <div class="mock-nav-btns">
+              <svg viewBox="0 0 24 24" width="14" height="14">
+                <path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg viewBox="0 0 24 24" width="14" height="14">
+                <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg viewBox="0 0 24 24" width="14" height="14">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="mock-omnibox">
+              <span>edge://newtab</span>
+              <span id="preview-sync-pill" class="mock-sync-pill">Synced: Aurora Dark</span>
+            </div>
+          </div>
+
+          <div class="preview-canvas">
             <div class="preview-backdrop" aria-hidden="true"></div>
             <div class="preview-content">
               <div class="preview-clock-block">
@@ -192,9 +226,9 @@
 
       <section class="section container" id="install">
         <div class="section-head">
-          <h2>Direct install in 30 seconds</h2>
+          <h2>Install Hola + matching browser theme</h2>
           <p>
-            No store account or sign-in required. Pick your browser below, unzip once into a folder you keep, and load it directly.
+            Chromium does not allow combining a browser-frame theme and a New Tab override in a single file. Load both unzipped folders once — after that, Hola detects your active theme and syncs automatically.
           </p>
         </div>
 
@@ -239,18 +273,54 @@
                   <li>
                     <span class="step-num" aria-hidden="true">1</span>
                     <div class="step-body">
-                      <h3>Download the extension zip</h3>
-                      <p>
-                        Grab <a href="downloads/hola-latest.zip" download="hola-v1.3.0.zip">hola-v1.3.0.zip</a> (direct download, no sign-in).
-                      </p>
+                      <h3>Download Hola + your matching theme</h3>
+                      <p>Grab the New Tab extension and pick one zero-permission frame theme below.</p>
+                      <div class="pair-downloads">
+                        <div class="pair-main">
+                          <a class="btn btn-primary btn-sm" href="downloads/hola-latest.zip" download="hola-v1.3.0.zip">
+                            1. Hola New Tab (.zip)
+                          </a>
+                          <span class="pair-plus">+ pick a frame theme:</span>
+                        </div>
+                        <div class="frame-grid">
+                          <a class="frame-card" href="downloads/hola-theme-amber-latest.zip" download="hola-theme-amber-v1.3.0.zip">
+                            <span class="frame-swatch swatch-amber" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Amber</span>
+                              <span class="frame-sub" data-theme-size="amber">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-aurora-dark-latest.zip" download="hola-theme-aurora-dark-v1.3.0.zip">
+                            <span class="frame-swatch swatch-aurora" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Aurora Dark</span>
+                              <span class="frame-sub" data-theme-size="aurora-dark">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-studio-light-latest.zip" download="hola-theme-studio-light-v1.3.0.zip">
+                            <span class="frame-swatch swatch-studio" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Studio Light</span>
+                              <span class="frame-sub" data-theme-size="studio-light">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-nordic-latest.zip" download="hola-theme-nordic-v1.3.0.zip">
+                            <span class="frame-swatch swatch-nordic" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Nordic</span>
+                              <span class="frame-sub" data-theme-size="nordic">~3 KB .zip</span>
+                            </span>
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </li>
                   <li>
                     <span class="step-num" aria-hidden="true">2</span>
                     <div class="step-body">
-                      <h3>Unzip to a permanent folder</h3>
+                      <h3>Unzip both into permanent folders</h3>
                       <p>
-                        Extract the archive into a folder you will not delete, such as <code>Documents\hola-ext</code>. The browser reads directly from this folder.
+                        Extract them side by side into a folder you will keep, such as <code>Documents\hola\</code> and <code>Documents\hola-theme\</code>.
                       </p>
                     </div>
                   </li>
@@ -258,9 +328,7 @@
                     <span class="step-num" aria-hidden="true">3</span>
                     <div class="step-body">
                       <h3>Open Edge Extensions</h3>
-                      <p>
-                        Browsers block clicking internal settings links from web pages. Copy the address below, paste it into your address bar, and press <kbd>Enter</kbd>.
-                      </p>
+                      <p>Copy the address below, paste it into your address bar, and press <kbd>Enter</kbd>.</p>
                       <div class="copy-box">
                         <code>edge://extensions</code>
                         <button type="button" class="copy-btn" data-copy="edge://extensions">Copy</button>
@@ -270,18 +338,18 @@
                   <li>
                     <span class="step-num" aria-hidden="true">4</span>
                     <div class="step-body">
-                      <h3>Enable Developer mode and load unpacked</h3>
+                      <h3>Enable Developer mode and load both folders</h3>
                       <p>
-                        Turn on <strong>Developer mode</strong> in the left sidebar, click <strong>Load unpacked</strong>, and select the unzipped folder containing <code>manifest.json</code>.
+                        Turn on <strong>Developer mode</strong> in the left sidebar. Click <strong>Load unpacked</strong> and select the Hola folder, then click <strong>Load unpacked</strong> once more and select your theme folder.
                       </p>
                     </div>
                   </li>
                   <li>
                     <span class="step-num" aria-hidden="true">5</span>
                     <div class="step-body">
-                      <h3>Confirm your new tab page</h3>
+                      <h3>Confirm and enjoy automatic sync</h3>
                       <p>
-                        Press <kbd>Ctrl+T</kbd> to open a new tab. When Edge asks whether to keep the change to your new tab page, click <strong>Keep changes</strong>.
+                        Press <kbd>Ctrl+T</kbd> and click <strong>Keep changes</strong> when Edge asks. Both the browser frame and New Tab page now match — and switching themes later updates Hola automatically.
                       </p>
                     </div>
                   </li>
@@ -295,18 +363,54 @@
                   <li>
                     <span class="step-num" aria-hidden="true">1</span>
                     <div class="step-body">
-                      <h3>Download the extension zip</h3>
-                      <p>
-                        Grab <a href="downloads/hola-latest.zip" download="hola-v1.3.0.zip">hola-v1.3.0.zip</a> (direct download, no sign-in).
-                      </p>
+                      <h3>Download Hola + your matching theme</h3>
+                      <p>Grab the New Tab extension and pick one zero-permission frame theme below.</p>
+                      <div class="pair-downloads">
+                        <div class="pair-main">
+                          <a class="btn btn-primary btn-sm" href="downloads/hola-latest.zip" download="hola-v1.3.0.zip">
+                            1. Hola New Tab (.zip)
+                          </a>
+                          <span class="pair-plus">+ pick a frame theme:</span>
+                        </div>
+                        <div class="frame-grid">
+                          <a class="frame-card" href="downloads/hola-theme-amber-latest.zip" download="hola-theme-amber-v1.3.0.zip">
+                            <span class="frame-swatch swatch-amber" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Amber</span>
+                              <span class="frame-sub" data-theme-size="amber">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-aurora-dark-latest.zip" download="hola-theme-aurora-dark-v1.3.0.zip">
+                            <span class="frame-swatch swatch-aurora" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Aurora Dark</span>
+                              <span class="frame-sub" data-theme-size="aurora-dark">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-studio-light-latest.zip" download="hola-theme-studio-light-v1.3.0.zip">
+                            <span class="frame-swatch swatch-studio" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Studio Light</span>
+                              <span class="frame-sub" data-theme-size="studio-light">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-nordic-latest.zip" download="hola-theme-nordic-v1.3.0.zip">
+                            <span class="frame-swatch swatch-nordic" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Nordic</span>
+                              <span class="frame-sub" data-theme-size="nordic">~3 KB .zip</span>
+                            </span>
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </li>
                   <li>
                     <span class="step-num" aria-hidden="true">2</span>
                     <div class="step-body">
-                      <h3>Unzip to a permanent folder</h3>
+                      <h3>Unzip both into permanent folders</h3>
                       <p>
-                        Extract the archive into a folder you keep, such as <code>Documents\hola-ext</code>. Moving or deleting it later will disable the extension.
+                        Extract them into folders you will keep, such as <code>Documents\hola\</code> and <code>Documents\hola-theme\</code>.
                       </p>
                     </div>
                   </li>
@@ -314,9 +418,7 @@
                     <span class="step-num" aria-hidden="true">3</span>
                     <div class="step-body">
                       <h3>Open Chrome Extensions</h3>
-                      <p>
-                        Copy the address below, paste it into Chrome's address bar, and press <kbd>Enter</kbd>.
-                      </p>
+                      <p>Copy the address below, paste it into Chrome's address bar, and press <kbd>Enter</kbd>.</p>
                       <div class="copy-box">
                         <code>chrome://extensions</code>
                         <button type="button" class="copy-btn" data-copy="chrome://extensions">Copy</button>
@@ -326,9 +428,9 @@
                   <li>
                     <span class="step-num" aria-hidden="true">4</span>
                     <div class="step-body">
-                      <h3>Turn on Developer mode and load unpacked</h3>
+                      <h3>Enable Developer mode and load both folders</h3>
                       <p>
-                        Flip <strong>Developer mode</strong> in the top-right corner, click <strong>Load unpacked</strong>, and choose the unzipped folder with <code>manifest.json</code>.
+                        Toggle <strong>Developer mode</strong> in the top-right corner. Click <strong>Load unpacked</strong> for the Hola folder, then click <strong>Load unpacked</strong> again for your chosen theme folder.
                       </p>
                     </div>
                   </li>
@@ -337,7 +439,7 @@
                     <div class="step-body">
                       <h3>Open a new tab</h3>
                       <p>
-                        Press <kbd>Ctrl+T</kbd> (or <kbd>Cmd+T</kbd> on macOS). Chrome opens Hola immediately and keeps it active locally.
+                        Press <kbd>Ctrl+T</kbd> (or <kbd>Cmd+T</kbd> on macOS). Chrome applies the frame colors immediately and Hola auto-syncs the New Tab page to match.
                       </p>
                     </div>
                   </li>
@@ -351,18 +453,54 @@
                   <li>
                     <span class="step-num" aria-hidden="true">1</span>
                     <div class="step-body">
-                      <h3>Download the extension zip</h3>
-                      <p>
-                        Grab <a href="downloads/hola-latest.zip" download="hola-v1.3.0.zip">hola-v1.3.0.zip</a> (works in Brave, Vivaldi, Arc, Opera, and Chromium).
-                      </p>
+                      <h3>Download Hola + your matching theme</h3>
+                      <p>Works in Brave, Vivaldi, Arc, Opera, and Chromium.</p>
+                      <div class="pair-downloads">
+                        <div class="pair-main">
+                          <a class="btn btn-primary btn-sm" href="downloads/hola-latest.zip" download="hola-v1.3.0.zip">
+                            1. Hola New Tab (.zip)
+                          </a>
+                          <span class="pair-plus">+ pick a frame theme:</span>
+                        </div>
+                        <div class="frame-grid">
+                          <a class="frame-card" href="downloads/hola-theme-amber-latest.zip" download="hola-theme-amber-v1.3.0.zip">
+                            <span class="frame-swatch swatch-amber" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Amber</span>
+                              <span class="frame-sub" data-theme-size="amber">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-aurora-dark-latest.zip" download="hola-theme-aurora-dark-v1.3.0.zip">
+                            <span class="frame-swatch swatch-aurora" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Aurora Dark</span>
+                              <span class="frame-sub" data-theme-size="aurora-dark">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-studio-light-latest.zip" download="hola-theme-studio-light-v1.3.0.zip">
+                            <span class="frame-swatch swatch-studio" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Studio Light</span>
+                              <span class="frame-sub" data-theme-size="studio-light">~3 KB .zip</span>
+                            </span>
+                          </a>
+                          <a class="frame-card" href="downloads/hola-theme-nordic-latest.zip" download="hola-theme-nordic-v1.3.0.zip">
+                            <span class="frame-swatch swatch-nordic" aria-hidden="true"></span>
+                            <span class="frame-info">
+                              <span class="frame-name">2. Nordic</span>
+                              <span class="frame-sub" data-theme-size="nordic">~3 KB .zip</span>
+                            </span>
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </li>
                   <li>
                     <span class="step-num" aria-hidden="true">2</span>
                     <div class="step-body">
-                      <h3>Unzip to a permanent folder</h3>
+                      <h3>Unzip both into permanent folders</h3>
                       <p>
-                        Extract the archive into a folder you will not delete, such as <code>Documents\hola-ext</code>.
+                        Extract them into folders you will keep, such as <code>Documents\hola\</code> and <code>Documents\hola-theme\</code>.
                       </p>
                     </div>
                   </li>
@@ -370,9 +508,7 @@
                     <span class="step-num" aria-hidden="true">3</span>
                     <div class="step-body">
                       <h3>Open the Extensions page</h3>
-                      <p>
-                        Copy the address below (or use <code>chrome://extensions</code> in other Chromium browsers), paste it into the address bar, and press <kbd>Enter</kbd>.
-                      </p>
+                      <p>Copy the address below (or use <code>chrome://extensions</code> in other Chromium browsers), paste it into the address bar, and press <kbd>Enter</kbd>.</p>
                       <div class="copy-box">
                         <code>brave://extensions</code>
                         <button type="button" class="copy-btn" data-copy="brave://extensions">Copy</button>
@@ -382,9 +518,9 @@
                   <li>
                     <span class="step-num" aria-hidden="true">4</span>
                     <div class="step-body">
-                      <h3>Enable Developer mode and load unpacked</h3>
+                      <h3>Enable Developer mode and load both folders</h3>
                       <p>
-                        Enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the extracted folder containing <code>manifest.json</code>.
+                        Enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong> for Hola, then click <strong>Load unpacked</strong> again for your chosen theme folder.
                       </p>
                     </div>
                   </li>
@@ -393,7 +529,7 @@
                     <div class="step-body">
                       <h3>Verify your new tab override</h3>
                       <p>
-                        Open a new tab (<kbd>Ctrl+T</kbd>). In Brave, if you have a custom dashboard override enabled in settings, set New Tab page to use the extension.
+                        Press <kbd>Ctrl+T</kbd>. In Brave, if a custom dashboard is enabled in settings, set the New Tab page to use Hola so it stays synced with your frame theme.
                       </p>
                     </div>
                   </li>
@@ -403,43 +539,6 @@
           </div>
 
           <p id="copy-status" class="sr-only" aria-live="polite"></p>
-        </div>
-
-        <div class="frame-themes">
-          <h3>Optional: Match your browser frame</h3>
-          <p>
-            Chromium does not allow combining a browser frame theme and a New Tab override in one package. Load any companion theme below via <strong>Load unpacked</strong> (zero permissions, zero scripts) and Hola automatically syncs its New Tab palette to match.
-          </p>
-          <div class="frame-grid">
-            <a class="frame-card" href="downloads/hola-theme-amber-latest.zip" download="hola-theme-amber-v1.3.0.zip">
-              <span class="frame-swatch swatch-amber" aria-hidden="true"></span>
-              <span class="frame-info">
-                <span class="frame-name">Amber</span>
-                <span class="frame-sub">Download .zip</span>
-              </span>
-            </a>
-            <a class="frame-card" href="downloads/hola-theme-aurora-dark-latest.zip" download="hola-theme-aurora-dark-v1.3.0.zip">
-              <span class="frame-swatch swatch-aurora" aria-hidden="true"></span>
-              <span class="frame-info">
-                <span class="frame-name">Aurora Dark</span>
-                <span class="frame-sub">Download .zip</span>
-              </span>
-            </a>
-            <a class="frame-card" href="downloads/hola-theme-studio-light-latest.zip" download="hola-theme-studio-light-v1.3.0.zip">
-              <span class="frame-swatch swatch-studio" aria-hidden="true"></span>
-              <span class="frame-info">
-                <span class="frame-name">Studio Light</span>
-                <span class="frame-sub">Download .zip</span>
-              </span>
-            </a>
-            <a class="frame-card" href="downloads/hola-theme-nordic-latest.zip" download="hola-theme-nordic-v1.3.0.zip">
-              <span class="frame-swatch swatch-nordic" aria-hidden="true"></span>
-              <span class="frame-info">
-                <span class="frame-name">Nordic</span>
-                <span class="frame-sub">Download .zip</span>
-              </span>
-            </a>
-          </div>
         </div>
       </section>
 
@@ -496,8 +595,8 @@
                 </g>
               </svg>
             </div>
-            <h3>Private scratchpad &amp; backup</h3>
-            <p>Local notes sync across open tabs via browser storage, with one-click JSON export and import.</p>
+            <h3>Auto-synced frame themes</h3>
+            <p>Switch between Amber, Aurora Dark, Studio Light, and Nordic — Hola follows your active frame theme automatically.</p>
           </article>
         </div>
 
@@ -554,9 +653,16 @@
 
         <div class="faq-list">
           <details class="faq-item">
-            <summary>Why isn't there a one-click website button that installs it directly into my browser?</summary>
+            <summary>Why are Hola and the browser frame theme two separate downloads?</summary>
             <p>
-              Modern Chromium browsers (Edge, Chrome, Brave) block external websites from silently installing extensions as a security safeguard. Direct zip download plus <strong>Load unpacked</strong> takes about 30 seconds once and keeps everything completely independent of extension stores and accounts.
+              Chromium browsers (Edge, Chrome, Brave) block any single extension manifest from declaring both a browser <code>theme</code> and a <code>newtab</code> override. Shipping them as a lightweight pair lets both install cleanly with zero store accounts, and Hola automatically detects and matches whichever companion theme you enable.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I change the New Tab theme without changing the browser frame?</summary>
+            <p>
+              Yes. Open Hola Settings and pick any of the four themes manually. That pauses automatic sync so your choice sticks until you turn <strong>Sync with browser theme</strong> back on.
             </p>
           </details>
 
@@ -568,16 +674,9 @@
           </details>
 
           <details class="faq-item">
-            <summary>How do I update to a newer version without losing my shortcuts?</summary>
-            <p>
-              Open Settings and click <strong>Export JSON</strong> as a backup first. Extract the new zip over the same folder you loaded originally, then click the <strong>Reload</strong> icon on the extension card in <code>edge://extensions</code> or <code>chrome://extensions</code>. If you ever switch folders, import your JSON backup.
-            </p>
-          </details>
-
-          <details class="faq-item">
             <summary>Why do I occasionally see a "Disable developer mode extensions" prompt on Windows?</summary>
             <p>
-              Edge and Chrome show that prompt periodically for any extension loaded directly from a folder instead of a store. It is normal and safe to dismiss — just keep the unzipped folder in a permanent location like <code>Documents\hola-ext</code> rather than <code>Downloads</code> so clearing downloads never breaks the extension.
+              Edge and Chrome show that prompt periodically for any extension loaded directly from a folder instead of a store. It is normal and safe to dismiss — just keep the unzipped folders in a permanent location like <code>Documents\hola\</code> rather than <code>Downloads</code> so clearing downloads never breaks them.
             </p>
           </details>
 

@@ -4,18 +4,18 @@
   var STORAGE_KEY = "newtab_state_v1";
   var BG_STORAGE_KEY = "newtab_custom_bg_v1";
   var LEGACY_THEMES = {
-    slate: "obsidian",
+    "aurora-light": "studio",
+    obsidian: "amber",
+    slate: "amber",
     midnight: "nordic",
-    forest: "moss",
+    forest: "nordic",
+    moss: "nordic",
   };
   var VALID_THEMES = {
     aurora: true,
-    "aurora-light": true,
     amber: true,
-    obsidian: true,
     studio: true,
     nordic: true,
-    moss: true,
   };
 
   var root = document.documentElement;
@@ -54,5 +54,5 @@
   }
 
   root.dataset.theme = theme;
-  root.style.colorScheme = theme === "aurora-light" || theme === "studio" ? "light" : "dark";
+  root.style.colorScheme = theme === "studio" ? "light" : "dark";
 })();

@@ -42,9 +42,12 @@ const BROWSER_THEME_MAP = {
 const hasChromeManagement = Boolean(globalThis.chrome?.management?.getAll);
 
 const LEGACY_THEME_MAP = {
-  slate: "obsidian",
+  "aurora-light": "studio",
+  obsidian: "amber",
+  slate: "amber",
   midnight: "nordic",
-  forest: "moss",
+  forest: "nordic",
+  moss: "nordic",
 };
 
 const SEARCH_ENGINES = {
@@ -138,8 +141,8 @@ const ICONS = {
   },
 };
 
-const VALID_THEMES = new Set(["aurora", "aurora-light", "amber", "obsidian", "studio", "nordic", "moss"]);
-const LIGHT_THEMES = new Set(["aurora-light", "studio"]);
+const VALID_THEMES = new Set(["aurora", "amber", "studio", "nordic"]);
+const LIGHT_THEMES = new Set(["studio"]);
 const VALID_ICONS = new Set(["auto", ...Object.keys(ICONS)]);
 
 function normalizeHttpUrl(raw) {

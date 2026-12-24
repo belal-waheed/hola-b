@@ -24,8 +24,8 @@ Download directly from **[belal-waheed.github.io/hola-b](https://belal-waheed.gi
 
 ## Features
 - **Instant zero-flash startup**: Synchronous `boot.js` applies the saved theme, cached custom background, tile size, and clock/search visibility before first paint.
-- **Seven calibrated themes**: **Amber**, **Aurora Dark** (default), **Aurora Light**, **Obsidian**, **Studio Light**, **Nordic**, and **Moss**.
-- **Optional companion browser-frame themes**: Four zero-permission static Chromium theme packages under `themes/` (**Amber**, **Aurora Dark**, **Studio Light**, **Nordic**). Installing one automatically syncs Hola's New Tab palette via `chrome.management` (toggleable in Settings).
+- **Four unified themes**: **Amber**, **Aurora Dark** (default), **Studio Light**, and **Nordic**.
+- **Companion browser-frame themes**: Four matching zero-permission static Chromium theme packages under `themes/` (**Amber**, **Aurora Dark**, **Studio Light**, **Nordic**). Installing one automatically syncs Hola's New Tab palette via `chrome.management` (toggleable in Settings).
 - **Cached custom background upload**: Upload any PNG/JPEG/WebP/AVIF image in Settings. It is resized client-side (max 1920x1080), compressed to WebP (<= 900 KB data URL budget), cached in `localStorage` for instant pre-paint rendering, and synced via `chrome.storage.local`.
 - **Faster shortcut navigation**: Combines idle `dns-prefetch` + top-4 `preconnect`, credentialed hover/focus `preconnect` warm-up, and immediate mouse `pointerdown` navigation paired with a dedicated drag handle so drag-detection does not delay clicks.
 - **Reliable storage & cross-tab sync**: Instant `localStorage` cache mirrored to `chrome.storage.local` with live updates across open New Tab pages.
