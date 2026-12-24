@@ -2,11 +2,11 @@
 
 > Open a tab. Breathe. Zero tracking, zero store accounts, zero bloat.
 
-Hola is a fast, zero-dependency, strict-CSP Manifest V3 New Tab browser extension for Microsoft Edge, Google Chrome, and Brave. It installs directly from a downloadable zip archive with no extension store account required.
+Hola is a fast, zero-dependency, strict-CSP Manifest V3 New Tab browser extension for Microsoft Edge, Google Chrome, and Brave. It installs directly from a downloadable zip archive with no extension store account required, and pairs with four optional zero-permission companion browser-frame themes that automatically sync with the New Tab page.
 
 ## Key Facts
 - Name: Hola
-- Version: 1.2.0
+- Version: 1.3.0
 - License: MIT (Belal Waheed, 2026)
 - Repository: https://github.com/belal-waheed/hola-b
 - Website: https://belal-waheed.github.io/hola-b/
@@ -17,7 +17,8 @@ Hola is a fast, zero-dependency, strict-CSP Manifest V3 New Tab browser extensio
 
 ## Features
 - Synchronous zero-flash boot script (`boot.js`) restoring theme, cached background, tile size, and visibility before first paint.
-- Six built-in themes: Aurora Dark (default), Aurora Light, Obsidian, Studio Light, Nordic, and Moss.
+- Seven built-in themes: Amber, Aurora Dark (default), Aurora Light, Obsidian, Studio Light, Nordic, and Moss.
+- Four optional zero-permission companion browser-frame themes (Amber, Aurora Dark, Studio Light, Nordic) that automatically sync with Hola New Tab via `chrome.management`.
 - Client-side custom background upload resized to 1920x1080 and compressed to WebP (<= 900 KB data URL budget) cached in `localStorage` and mirrored to `chrome.storage.local`.
 - Fast shortcut navigation using idle `dns-prefetch` + top-4 credentialed `preconnect`, hover/focus `preconnect`, and immediate mouse `pointerdown` launch with a dedicated drag handle.
 - Local scratchpad drawer (`Alt+N`) with cross-tab sync and JSON backup/restore.
@@ -29,3 +30,4 @@ Hola is a fast, zero-dependency, strict-CSP Manifest V3 New Tab browser extensio
 3. Open `edge://extensions` (Edge), `chrome://extensions` (Chrome), or `brave://extensions` (Brave).
 4. Enable Developer mode, click Load unpacked, and select the extracted folder containing `manifest.json`.
 5. Open a new tab (`Ctrl+T`). On Microsoft Edge, click Keep changes when prompted.
+6. Optional: download a matching companion browser-frame theme (`hola-theme-amber-latest.zip`, `hola-theme-aurora-dark-latest.zip`, `hola-theme-studio-light-latest.zip`, or `hola-theme-nordic-latest.zip`) and load it unpacked. Hola auto-syncs its New Tab palette to match.

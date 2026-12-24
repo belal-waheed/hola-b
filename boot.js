@@ -11,6 +11,7 @@
   var VALID_THEMES = {
     aurora: true,
     "aurora-light": true,
+    amber: true,
     obsidian: true,
     studio: true,
     nordic: true,

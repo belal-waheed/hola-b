@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Hola Theme — Nordic",
+  "version": "1.3.0",
+  "description": "Mineral dark browser frame with frost-blue accents. Automatically syncs with Hola New Tab.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [13, 17, 23],
+      "frame_inactive": [10, 14, 19],
+      "toolbar": [24, 30, 38],
+      "tab_text": [237, 241, 247],
+      "tab_background_text": [143, 156, 173],
+      "bookmark_text": [237, 241, 247],
+      "ntp_background": [17, 21, 26],
+      "ntp_text": [237, 241, 247],
+      "button_background": [125, 166, 217],
+      "toolbar_button_icon": [125, 166, 217],
+      "omnibox_background": [16, 20, 26],
+      "omnibox_text": [237, 241, 247]
+    },
+    "tints": {
+      "buttons": [0.59, 0.45, 0.72]
+    }
+  }
+}

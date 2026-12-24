@@ -1,6 +1,40 @@
 {
-  "version": "1.2.0",
-  "filename": "hola-v1.2.0.zip",
-  "bytes": 21706,
-  "sha256": "eab4dd3cced7630c81c781bcc3563175d03f2bc2041703b72516aa63c2dd82ed"
+  "version": "1.3.0",
+  "filename": "hola-v1.3.0.zip",
+  "bytes": 22501,
+  "sha256": "6ac8a7704ee698ea631c70271f85cb941703d844ab10d04143c66eaf3bc66ad8",
+  "themes": [
+    {
+      "id": "amber",
+      "name": "Hola Theme — Amber",
+      "filename": "hola-theme-amber-v1.3.0.zip",
+      "latestFilename": "hola-theme-amber-latest.zip",
+      "bytes": 2886,
+      "sha256": "7f089410aa94430016c9ce18b8b37fc1598f077d4b49ebcfcb6ac94fe7df827e"
+    },
+    {
+      "id": "aurora-dark",
+      "name": "Hola Theme — Aurora Dark",
+      "filename": "hola-theme-aurora-dark-v1.3.0.zip",
+      "latestFilename": "hola-theme-aurora-dark-latest.zip",
+      "bytes": 2889,
+      "sha256": "6344ee524c2094ae9431038b8c4a5bb5b3b9585b8432ee7cd18cdf3536ad8198"
+    },
+    {
+      "id": "nordic",
+      "name": "Hola Theme — Nordic",
+      "filename": "hola-theme-nordic-v1.3.0.zip",
+      "latestFilename": "hola-theme-nordic-latest.zip",
+      "bytes": 2893,
+      "sha256": "b27f1a47541ff97b39262052e38b76a955efef9c5c341acf6586dc789e1a6a6a"
+    },
+    {
+      "id": "studio-light",
+      "name": "Hola Theme — Studio Light",
+      "filename": "hola-theme-studio-light-v1.3.0.zip",
+      "latestFilename": "hola-theme-studio-light-latest.zip",
+      "bytes": 2880,
+      "sha256": "714a43a61a54b39b9cb215f3680eeedda435688ca6ecbc81d934a8e188630d50"
+    }
+  ]
 }

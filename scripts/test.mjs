@@ -37,12 +37,14 @@ function listZipEntries(zipPath) {
     .filter(Boolean);
 }
 
-check("manifest.json is valid MV3 with Hola branding and strict CSP", () => {
+check("manifest.json is valid MV3 with Hola branding, permissions, and strict CSP", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.name, "Hola");
   assert.equal(manifest.chrome_url_overrides?.newtab, "index.html");
-  assert.ok(Array.isArray(manifest.permissions) && manifest.permissions.includes("storage"));
+  assert.ok(Array.isArray(manifest.permissions));
+  assert.ok(manifest.permissions.includes("storage"));
+  assert.ok(manifest.permissions.includes("management"));
   const csp = manifest.content_security_policy?.extension_pages || "";
   assert.ok(csp.includes("script-src 'self'"));
   assert.ok(csp.includes("img-src 'self' data: blob:"));
@@ -51,6 +53,36 @@ check("manifest.json is valid MV3 with Hola branding and strict CSP", () => {
   assert.ok(!/unsafe-eval|unsafe-inline|inline-speculation-rules/i.test(csp));
   for (const rel of ["index.html", "boot.js", "styles.css", "app.js", "LICENSE"]) {
     assert.ok(fs.existsSync(path.join(root, rel)), `Missing required file: ${rel}`);
+  }
+});
+
+check("companion browser-frame themes are valid static MV3 packages with matching zips", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  const release = JSON.parse(fs.readFileSync(path.join(root, "docs/downloads/release.json"), "utf8"));
+  const expectedFolders = ["hola-amber", "hola-aurora-dark", "hola-nordic", "hola-studio-light"];
+
+  assert.ok(Array.isArray(release.themes), "release.json must include themes array");
+  assert.equal(release.themes.length, expectedFolders.length);
+
+  for (const folder of expectedFolders) {
+    const themeManifestPath = path.join(root, "themes", folder, "manifest.json");
+    assert.ok(fs.existsSync(themeManifestPath), `Missing theme manifest: ${folder}`);
+    const themeManifest = JSON.parse(fs.readFileSync(themeManifestPath, "utf8"));
+    assert.equal(themeManifest.manifest_version, 3);
+    assert.equal(themeManifest.version, manifest.version);
+    assert.ok(themeManifest.theme?.colors, `${folder} missing theme.colors`);
+    assert.ok(!themeManifest.permissions?.length, `${folder} must have zero permissions`);
+    assert.ok(!themeManifest.chrome_url_overrides, `${folder} must not override URLs`);
+
+    const id = folder.replace(/^hola-/, "");
+    const meta = release.themes.find((t) => t.id === id);
+    assert.ok(meta, `Missing release.json entry for theme ${id}`);
+    const zipPath = path.join(root, "docs/downloads", meta.latestFilename);
+    assert.ok(fs.existsSync(zipPath), `Missing theme zip: ${meta.latestFilename}`);
+    const zipBuf = fs.readFileSync(zipPath);
+    const actualSha = crypto.createHash("sha256").update(zipBuf).digest("hex");
+    assert.equal(actualSha, meta.sha256, `SHA-256 mismatch for ${meta.latestFilename}`);
+    assert.equal(zipBuf.length, meta.bytes, `Byte size mismatch for ${meta.latestFilename}`);
   }
 });
 
@@ -72,9 +104,10 @@ check("version parity across package.json, manifest.json, release.json, and docs
   assert.ok(!html.includes("new-tab-latest.zip"), "Stale new-tab-latest.zip reference in docs/index.html");
 });
 
-check("boot.js defaults to aurora and hydrates cached custom background", () => {
+check("boot.js defaults to aurora, supports amber, and hydrates cached custom background", () => {
   const boot = fs.readFileSync(path.join(root, "boot.js"), "utf8");
   assert.ok(boot.includes('var theme = "aurora";'), "boot.js must default to aurora");
+  assert.ok(boot.includes("amber: true"), "boot.js must allow amber theme");
   assert.ok(boot.includes("newtab_custom_bg_v1"), "boot.js must read cached custom background");
 });
 
@@ -189,6 +222,9 @@ check("GitHub Pages docs/ assets, SEO/GEO files, and hola-latest.zip SHA-256 are
   for (const item of mustContain) {
     assert.ok(entries.has(item), `hola-latest.zip missing required file: ${item}`);
   }
+  for (const entry of entries) {
+    assert.ok(!entry.startsWith("themes/"), `hola-latest.zip must not contain themes/: ${entry}`);
+  }
 });
 
 check("no emojis in extension source, website, or docs", () => {
@@ -205,6 +241,10 @@ check("no emojis in extension source, website, or docs", () => {
     "docs/site.css",
     "docs/site.js",
     "docs/llms.txt",
+    "themes/hola-amber/manifest.json",
+    "themes/hola-aurora-dark/manifest.json",
+    "themes/hola-studio-light/manifest.json",
+    "themes/hola-nordic/manifest.json",
   ];
   for (const rel of files) {
     const content = fs.readFileSync(path.join(root, rel), "utf8");

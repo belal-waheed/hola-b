@@ -69,6 +69,38 @@ html[data-theme="aurora-light"] {
   --scrollbar-thumb: #94a3b8;
 }
 
+html[data-theme="amber"] {
+  color-scheme: dark;
+  --bg: #14100b;
+  --surface: rgba(31, 24, 16, 0.78);
+  --surface-hover: rgba(44, 34, 22, 0.92);
+  --surface-solid: #1b150e;
+  --surface-input: #120e0a;
+  --art-bg: rgba(245, 176, 65, 0.09);
+  --border: rgba(247, 241, 231, 0.1);
+  --border-strong: rgba(245, 176, 65, 0.28);
+  --text: #f7f1e7;
+  --muted: #b3a48e;
+  --accent: #f5b041;
+  --accent-fg: #1a1204;
+  --accent-soft: rgba(245, 176, 65, 0.16);
+  --accent-ring: rgba(245, 176, 65, 0.5);
+  --danger: #f08072;
+  --danger-bg: rgba(240, 128, 114, 0.14);
+  --danger-border: rgba(240, 128, 114, 0.35);
+  --backdrop-bg:
+    radial-gradient(66% 52% at 20% 14%, rgba(245, 176, 65, 0.18), transparent 66%),
+    radial-gradient(58% 48% at 84% 24%, rgba(217, 119, 6, 0.16), transparent 68%),
+    radial-gradient(54% 48% at 50% 92%, rgba(180, 83, 9, 0.14), transparent 70%),
+    linear-gradient(160deg, #100c08 0%, #17120c 55%, #110d09 100%);
+  --scrim-bg: radial-gradient(circle at 50% 44%, transparent 38%, rgba(8, 6, 4, 0.5) 100%);
+  --shadow-drawer: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --shadow-tile-hover: 0 8px 22px rgba(0, 0, 0, 0.32);
+  --modal-backdrop: rgba(8, 6, 4, 0.74);
+  --scrollbar-track: #1b150e;
+  --scrollbar-thumb: #665540;
+}
+
 html[data-theme="obsidian"] {
   color-scheme: dark;
   --bg: #111110;

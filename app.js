@@ -26,10 +26,20 @@ const DEFAULT_SETTINGS = {
   showClock: true,
   use24h: true,
   showSearch: true,
+  syncBrowserTheme: true,
   engine: "google",
   theme: "aurora",
   tileSize: 112,
 };
+
+const BROWSER_THEME_MAP = {
+  "Hola Theme — Amber": "amber",
+  "Hola Theme — Aurora Dark": "aurora",
+  "Hola Theme — Studio Light": "studio",
+  "Hola Theme — Nordic": "nordic",
+};
+
+const hasChromeManagement = Boolean(globalThis.chrome?.management?.getAll);
 
 const LEGACY_THEME_MAP = {
   slate: "obsidian",
@@ -128,7 +138,7 @@ const ICONS = {
   },
 };
 
-const VALID_THEMES = new Set(["aurora", "aurora-light", "obsidian", "studio", "nordic", "moss"]);
+const VALID_THEMES = new Set(["aurora", "aurora-light", "amber", "obsidian", "studio", "nordic", "moss"]);
 const LIGHT_THEMES = new Set(["aurora-light", "studio"]);
 const VALID_ICONS = new Set(["auto", ...Object.keys(ICONS)]);
 
@@ -179,6 +189,7 @@ function sanitizeState(raw) {
     if (typeof s.showClock === "boolean") settings.showClock = s.showClock;
     if (typeof s.use24h === "boolean") settings.use24h = s.use24h;
     if (typeof s.showSearch === "boolean") settings.showSearch = s.showSearch;
+    if (typeof s.syncBrowserTheme === "boolean") settings.syncBrowserTheme = s.syncBrowserTheme;
     if (typeof s.engine === "string" && s.engine in SEARCH_ENGINES) settings.engine = s.engine;
     const mappedTheme = typeof s.theme === "string" ? LEGACY_THEME_MAP[s.theme] || s.theme : null;
     if (mappedTheme && VALID_THEMES.has(mappedTheme)) settings.theme = mappedTheme;
@@ -287,6 +298,7 @@ const settingsDialog = document.getElementById("settings-dialog");
 const setShowClock = document.getElementById("set-show-clock");
 const set24h = document.getElementById("set-24h");
 const setShowSearch = document.getElementById("set-show-search");
+const setSyncBrowserTheme = document.getElementById("set-sync-browser-theme");
 const setEngine = document.getElementById("set-engine");
 const setTheme = document.getElementById("set-theme");
 const bgUploadBtn = document.getElementById("bg-upload-btn");
@@ -829,6 +841,7 @@ function applySettings() {
   setShowClock.checked = s.showClock;
   set24h.checked = s.use24h;
   setShowSearch.checked = s.showSearch;
+  if (setSyncBrowserTheme) setSyncBrowserTheme.checked = s.syncBrowserTheme;
   setEngine.value = s.engine;
   setTheme.value = s.theme;
   setTileSize.value = String(s.tileSize);
@@ -864,6 +877,18 @@ setShowSearch.addEventListener("change", () => {
   applySettings();
 });
 
+if (setSyncBrowserTheme) {
+  setSyncBrowserTheme.addEventListener("change", () => {
+    state.settings.syncBrowserTheme = setSyncBrowserTheme.checked;
+    saveState();
+    if (state.settings.syncBrowserTheme) {
+      syncWithBrowserTheme(true);
+    } else {
+      settingsStatus.textContent = "Browser theme sync paused.";
+    }
+  });
+}
+
 setEngine.addEventListener("change", () => {
   if (setEngine.value in SEARCH_ENGINES) {
     state.settings.engine = setEngine.value;
@@ -875,6 +900,7 @@ setEngine.addEventListener("change", () => {
 setTheme.addEventListener("change", () => {
   if (VALID_THEMES.has(setTheme.value)) {
     state.settings.theme = setTheme.value;
+    state.settings.syncBrowserTheme = false;
     saveState();
     applySettings();
   }
@@ -1306,9 +1332,48 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+async function syncWithBrowserTheme(notify = false) {
+  if (!hasChromeManagement || !state.settings.syncBrowserTheme) return;
+  try {
+    const items = await chrome.management.getAll();
+    const active = items.find(
+      (item) => item.type === "theme" && item.enabled && item.name in BROWSER_THEME_MAP
+    );
+    if (!active) {
+      if (notify) {
+        settingsStatus.textContent = "No Hola companion browser theme enabled.";
+      }
+      return;
+    }
+    const targetTheme = BROWSER_THEME_MAP[active.name];
+    if (state.settings.theme !== targetTheme) {
+      state.settings.theme = targetTheme;
+      saveState();
+      applySettings();
+      if (notify) {
+        settingsStatus.textContent = `Synced with ${active.name}.`;
+      }
+    } else if (notify) {
+      settingsStatus.textContent = `Already synced with ${active.name}.`;
+    }
+  } catch {
+    // Ignore when management API is unavailable
+  }
+}
+
+if (hasChromeManagement) {
+  const onThemeChange = (info) => {
+    if (info?.type === "theme") {
+      syncWithBrowserTheme(false);
+    }
+  };
+  chrome.management.onEnabled?.addListener(onThemeChange);
+  chrome.management.onDisabled?.addListener(onThemeChange);
+}
+
 // Initial boot
 applyCustomBackground(readLocalCustomBg());
 renderTiles();
 applySettings();
 warmShortcutsOnIdle();
-hydrateFromChromeStorage();
+hydrateFromChromeStorage().then(() => syncWithBrowserTheme(false));

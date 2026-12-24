@@ -435,6 +435,23 @@ html[data-site-theme="light"] .icon-sun {
     linear-gradient(160deg, #f4f8fc 0%, #eaf2fb 55%, #f2f5fc 100%);
 }
 
+.preview-canvas[data-preview-theme="amber"] {
+  --pv-bg: #14100b;
+  --pv-surface: rgba(31, 24, 16, 0.78);
+  --pv-surface-hover: rgba(44, 34, 22, 0.92);
+  --pv-border: rgba(247, 241, 231, 0.11);
+  --pv-text: #f7f1e7;
+  --pv-muted: #b3a48e;
+  --pv-accent: #f5b041;
+  --pv-accent-soft: rgba(245, 176, 65, 0.16);
+  --pv-art-bg: rgba(245, 176, 65, 0.1);
+  --pv-backdrop:
+    radial-gradient(66% 52% at 20% 14%, rgba(245, 176, 65, 0.18), transparent 66%),
+    radial-gradient(58% 48% at 84% 24%, rgba(217, 119, 6, 0.16), transparent 68%),
+    radial-gradient(54% 48% at 50% 92%, rgba(180, 83, 9, 0.14), transparent 70%),
+    linear-gradient(160deg, #100c08 0%, #17120c 55%, #110d09 100%);
+}
+
 .preview-canvas[data-preview-theme="obsidian"] {
   --pv-bg: #111110;
   --pv-surface: #1a1a18;
@@ -869,6 +886,93 @@ kbd {
   background: var(--accent);
   color: var(--accent-fg);
   outline: none;
+}
+
+/* Companion browser-frame theme downloads */
+.frame-themes {
+  margin-top: 24px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.frame-themes h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.frame-themes > p {
+  margin: 6px 0 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.frame-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.frame-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-solid);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.frame-card:hover,
+.frame-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.frame-swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+}
+
+.swatch-amber {
+  background: linear-gradient(135deg, #14100b 50%, #f5b041 50%);
+}
+
+.swatch-aurora {
+  background: linear-gradient(135deg, #0b101b 50%, #38bdf8 50%);
+}
+
+.swatch-studio {
+  background: linear-gradient(135deg, #f4f2ed 50%, #181816 50%);
+}
+
+.swatch-nordic {
+  background: linear-gradient(135deg, #11151a 50%, #7da6d9 50%);
+}
+
+.frame-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.frame-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.frame-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
 }
 
 /* Features & Tables */
