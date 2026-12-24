@@ -28,47 +28,63 @@ function chunk(type, data) {
   return Buffer.concat([len, typeBuf, data, crcBuf]);
 }
 
-function roundedBoxSdf(x, y, halfW, halfH, radius) {
-  const qx = Math.abs(x) - halfW + radius;
-  const qy = Math.abs(y) - halfH + radius;
-  return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - radius;
+function squircleSdf(x, y, halfSize, cornerR) {
+  const qx = Math.abs(x) - halfSize + cornerR;
+  const qy = Math.abs(y) - halfSize + cornerR;
+  return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - cornerR;
+}
+
+function capsuleSdf(px, py, ax, ay, bx, by, radius) {
+  const pax = px - ax;
+  const pay = py - ay;
+  const bax = bx - ax;
+  const bay = by - ay;
+  const h = Math.max(0, Math.min(1, (pax * bax + pay * bay) / (bax * bax + bay * bay)));
+  return Math.hypot(pax - bax * h, pay - bay * h) - radius;
+}
+
+function archedHSdf(nx, ny, size) {
+  // Two balanced vertical rounded pill pillars bridged by an upward-curving arch
+  const pillarX = 0.21;
+  const pillarHalfH = 0.22;
+  const pillarR = size <= 16 ? 0.088 : 0.072;
+
+  const left = capsuleSdf(nx, ny, -pillarX, -pillarHalfH, -pillarX, pillarHalfH, pillarR);
+  const right = capsuleSdf(nx, ny, pillarX, -pillarHalfH, pillarX, pillarHalfH, pillarR);
+
+  // Upward-curving quadratic bridge between left and right pillar centers
+  const archHalfW = pillarX;
+  const archRise = 0.068;
+  const archBaseY = 0.045;
+  const archR = size <= 16 ? 0.046 : 0.036;
+
+  let arch = Infinity;
+  if (Math.abs(nx) <= archHalfW + 0.02) {
+    const t = Math.max(-1, Math.min(1, nx / archHalfW));
+    const curveY = archBaseY - archRise * (1 - t * t);
+    const slope = (2 * archRise * t) / (archHalfW * archHalfW);
+    const dist = Math.abs(ny - curveY) / Math.hypot(1, slope * archHalfW);
+    arch = dist - archR;
+  }
+
+  return Math.min(left, right, arch);
 }
 
 function samplePixel(nx, ny, size) {
-  // Normalized coordinates centered at (0, 0) spanning [-0.5, 0.5]
-  const outer = roundedBoxSdf(nx, ny, 0.45, 0.45, 0.12);
+  // Matte obsidian (#0B0D12) rounded squircle with transparent outer corners
+  const outer = squircleSdf(nx, ny, 0.48, 0.165);
   if (outer > 0) return [0, 0, 0, 0];
 
-  // Warm obsidian body
-  let r = 22;
-  let g = 22;
-  let b = 20;
-
-  // Subtle hairline inner border
-  const borderWidth = Math.max(0.022, 1.2 / size);
-  if (outer > -borderWidth) {
-    r = 62;
-    g = 60;
-    b = 54;
+  // Crisp pure white (#FFFFFF) arched-H emblem
+  if (archedHSdf(nx, ny, size) <= 0) {
+    return [255, 255, 255, 255];
   }
 
-  // Architectural warm-brass ring + center dot
-  const dist = Math.hypot(nx, ny);
-  const ringMid = 0.22;
-  const ringHalf = size <= 16 ? 0.055 : 0.042;
-  const dotR = size <= 16 ? 0.075 : 0.068;
-
-  if (Math.abs(dist - ringMid) <= ringHalf || dist <= dotR) {
-    r = 229;
-    g = 169;
-    b = 60;
-  }
-
-  return [r, g, b, 255];
+  return [11, 13, 18, 255];
 }
 
 function renderIconPng(size) {
-  const samples = size <= 32 ? 4 : 3;
+  const samples = size <= 32 ? 6 : 4;
   const raw = Buffer.alloc((size * 4 + 1) * size);
 
   for (let y = 0; y < size; y++) {
