@@ -1,6 +1,6 @@
 dist/
 *.zip
-!docs/downloads/new-tab-latest.zip
+!docs/downloads/hola-latest.zip
 node_modules/
 .DS_Store
 Thumbs.db
